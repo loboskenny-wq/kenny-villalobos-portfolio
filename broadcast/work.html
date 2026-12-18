@@ -11,6 +11,21 @@
 try{const r=await fetch('/.netlify/functions/broadcast',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new Error('Session expired');const data=await r.json();const host=document.getElementById('projects');host.innerHTML='';
 for(const item of data.projects){const section=document.createElement('section');section.className='year-block';const year=document.createElement('h2');year.className='year';year.textContent=item.year;section.appendChild(year);
 if(!item.items.length){const p=document.createElement('p');p.className='empty-note';p.textContent='Projects from this year will be added soon.';section.appendChild(p);}
-for(const project of item.items){const card=document.createElement('article');card.className='project';const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent='Video thumbnail';const info=document.createElement('div');const credit=document.createElement('div');credit.className='credit';credit.textContent=project.credit||'Broadcast';const title=document.createElement('h3');title.textContent=project.title;const desc=document.createElement('p');desc.textContent=project.description||'';info.append(credit,title,desc);card.append(thumb,info);section.appendChild(card);}host.appendChild(section);}
+for(const project of item.items){const card=document.createElement('article');card.className='project';const thumb=document.createElement('div');
+thumb.className='thumb';
+
+if(project.image){
+  const image=document.createElement('img');
+  image.src=project.image;
+  image.alt=project.title||'Broadcast project';
+  image.loading='lazy';
+  image.style.width='100%';
+  image.style.height='100%';
+  image.style.objectFit='cover';
+  image.style.display='block';
+  thumb.appendChild(image);
+}else{
+  thumb.textContent='Video thumbnail';
+}const info=document.createElement('div');const credit=document.createElement('div');credit.className='credit';credit.textContent=project.credit||'Broadcast';const title=document.createElement('h3');title.textContent=project.title;const desc=document.createElement('p');desc.textContent=project.description||'';info.append(credit,title,desc);card.append(thumb,info);section.appendChild(card);}host.appendChild(section);}
 }catch(e){sessionStorage.removeItem('broadcastToken');location.replace('/broadcast/');}})();
 </script></body></html>
