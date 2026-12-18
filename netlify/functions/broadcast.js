@@ -15,5 +15,11 @@ exports.handler = async (event) => {
   // are returned only after the signed session token has been validated.
   const projects=[];
   for(let year=2026;year>=2014;year--) projects.push({year,items:[]});
+  projects[0].items.push({
+  image: "/broadcast/assets/apolo-ohno-milan-2026.png",
+  credit: "NBC News NOW · Milan Cortina 2026",
+  title: "One-on-One with Gold Medalist Apolo Ohno",
+  description: "February 13, 2026 · Audio Engineer"
+});
   return {statusCode:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store"},body:JSON.stringify({projects})};
 };
