@@ -22,7 +22,7 @@ exports.handler = async (event) => {
   description: "April 12, 2026 · Audio Engineer"
 });
   projects[0].items.push({
-  image: "/broadcast/assets/apolo-ohno-milan-2026.png",
+  image: "/broadcast/assets/apolo-ohno-milan1-2026.png",
   credit: "NBC News NOW · Milan Cortina 2026",
   title: "One-on-One with Gold Medalist Apolo Ohno",
   description: "February 13, 2026 · Audio Engineer"
