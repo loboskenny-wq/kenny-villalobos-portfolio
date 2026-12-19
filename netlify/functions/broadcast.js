@@ -16,6 +16,12 @@ exports.handler = async (event) => {
   const projects=[];
   for(let year=2026;year>=2014;year--) projects.push({year,items:[]});
   projects[0].items.push({
+  image: "/broadcast/assets/diaz-canel-meet-the-press-2026.webp",
+  credit: "MEET THE PRESS · NBC NEWS · CUBA",
+  title: "Kristen Welker Interviews Cuban President Miguel Díaz-Canel",
+  description: "April 12, 2026 · Audio Engineer"
+});
+  projects[0].items.push({
   image: "/broadcast/assets/apolo-ohno-milan-2026.png",
   credit: "NBC News NOW · Milan Cortina 2026",
   title: "One-on-One with Gold Medalist Apolo Ohno",
