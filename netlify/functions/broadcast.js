@@ -15,6 +15,12 @@ exports.handler = async (event) => {
   // are returned only after the signed session token has been validated.
   const projects=[];
   for(let year=2026;year>=2014;year--) projects.push({year,items:[]});
+  projects[1].items.push({
+  image: "/broadcast/assets/hostages-freed-nbc-nightly-news-2025.webp",
+  credit: "NBC NIGHTLY NEWS",
+  title: "All Living Hostages Freed Under Trump Peace Deal",
+  description: "October 13, 2025 · Audio / Camera Engineer"
+});
   projects[0].items.push({
   image: "/broadcast/assets/diaz-canel-meet-the-press-2026.png",
   credit: "MEET THE PRESS · NBC NEWS · CUBA",
