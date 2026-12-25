@@ -16,7 +16,7 @@ exports.handler = async (event) => {
   const projects=[];
   for(let year=2026;year>=2014;year--) projects.push({year,items:[]});
   projects[1].items.push({
-  image: "/broadcast/assets/hostages-freed-nbc-nightly-news-2025.png",
+  image: "/broadcast/assets/hostages-freed.png",
   credit: "NBC NIGHTLY NEWS",
   title: "All Living Hostages Freed Under Trump Peace Deal",
   description: "October 13, 2025 · Audio / Camera Engineer"
